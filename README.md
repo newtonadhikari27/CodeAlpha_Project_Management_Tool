@@ -1,7 +1,4 @@
-# TaskFlow – Collaborative Project Management Platform
-
-**CodeAlpha Full Stack Development Internship – Task 3: Project Management Tool**
-(`CodeAlpha_ProjectManagementTool`)
+# Collaborative Project Management Platform
 
 TaskFlow is a professional, real-time project management platform inspired by
 Trello and Asana. Teams create group projects, invite members, plan work on a
@@ -408,4 +405,4 @@ Add screenshots of the dashboard/board to the README for a stronger portfolio.
   the API base in `frontend/js/main.js`.
 - Demo data (users/projects/tasks) is for presentation; `seed_demo --force`
   resets it. Delete `db.sqlite3` + `media/` for a completely fresh start.
-- Built as the CodeAlpha Full Stack Development Internship Task 3 deliverable.
+- Built by Newton Adhikari
