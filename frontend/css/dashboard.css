@@ -1,0 +1,46 @@
+/* ==========================================================================
+   TaskFlow – dashboard page styles (dashboard.css)
+   ========================================================================== */
+
+.welcome-card {
+  background: linear-gradient(135deg, var(--primary-700), var(--primary), #7c3aed);
+  border-radius: var(--radius-lg); color: #fff; padding: 1.7rem 1.8rem;
+  display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.7rem;
+  box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+}
+.welcome-card::after {
+  content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px;
+  border-radius: 50%; background: rgba(255, 255, 255, .1);
+}
+.welcome-card h2 { margin: 0 0 .3rem; color: #fff; }
+.welcome-card .welcome-date { color: rgba(255, 255, 255, .8); font-size: .9rem; }
+.welcome-card .welcome-actions { margin-left: auto; display: flex; gap: .6rem; z-index: 1; }
+.welcome-card .btn { background: rgba(255, 255, 255, .16); color: #fff; }
+.welcome-card .btn:hover { background: rgba(255, 255, 255, .28); color: #fff; }
+.welcome-card .btn.btn-solid { background: #fff; color: var(--primary-700); }
+
+.dashboard-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.4rem; align-items: start; }
+
+.deadline-item { display: flex; align-items: center; gap: .8rem; padding: .65rem .2rem; border-bottom: 1px solid var(--border); cursor: pointer; }
+.deadline-item:last-child { border-bottom: none; }
+.deadline-item:hover .li-title { color: var(--primary); }
+.deadline-badge {
+  flex-shrink: 0; text-align: center; border-radius: 10px; padding: .3rem .55rem;
+  background: var(--bg); border: 1px solid var(--border); min-width: 52px;
+}
+.deadline-badge .d { font-size: 1.05rem; font-weight: 800; line-height: 1.1; display: block; }
+.deadline-badge .m { font-size: .64rem; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+.deadline-badge.is-overdue { background: var(--danger-bg); border-color: transparent; }
+.deadline-badge.is-overdue .d, .deadline-badge.is-overdue .m { color: #b91c1c; }
+.deadline-badge.is-soon { background: var(--warning-bg); border-color: transparent; }
+.deadline-badge.is-soon .d, .deadline-badge.is-soon .m { color: #b45309; }
+
+@media (max-width: 1080px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .grid-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .welcome-card { flex-direction: column; align-items: flex-start; }
+  .welcome-card .welcome-actions { margin-left: 0; }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile – TaskFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/static/css/favicon.svg">
+  <link rel="stylesheet" href="/static/css/style.css?v=3">
+  <link rel="stylesheet" href="/static/css/dashboard.css?v=3">
+  <link rel="stylesheet" href="/static/css/responsive.css?v=3">
+</head>
+<body data-page="profile" data-auth="required">
+
+  <div id="app-shell" class="app-shell"></div>
+
+  <script src="/static/js/main.js?v=3"></script>
+  <script src="/static/js/websocket.js?v=3"></script>
+  <script src="/static/js/notifications.js?v=3"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      TF.renderShell('profile', 'My profile');
+      TF.setContent(`
+        <div class="grid-2">
+          <div class="card">
+            <div class="flex" style="gap:1rem;margin-bottom:1.2rem">
+              <div id="profile-avatar-slot"></div>
+              <div>
+                <h3 style="margin:0">Profile settings</h3>
+                <div class="text-muted" id="profile-username">@…</div>
+              </div>
+            </div>
+            <form id="profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First name</label>
+                  <input class="input" name="first_name">
+                </div>
+                <div class="form-group">
+                  <label>Last name</label>
+                  <input class="input" name="last_name">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input class="input" name="email" type="email">
+                <div class="form-hint">Username cannot be changed.</div>
+              </div>
+              <div class="form-group">
+                <label>Bio</label>
+                <textarea class="input" name="bio" rows="3" maxlength="500" placeholder="A few words about you…"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Profile picture</label>
+                <input class="input" name="avatar" type="file" accept="image/*">
+                <div class="form-hint">PNG or JPG, up to 5 MB.</div>
+              </div>
+              <button class="btn btn-primary" type="submit">Save profile</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="grid-stats mb-2" id="profile-stats"></div>
+            <div class="card">
+              <h3>Change password</h3>
+              <form id="password-form">
+                <div class="form-group">
+                  <label>Current password</label>
+                  <input class="input" name="old_password" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="form-group">
+                  <label>New password</label>
+                  <input class="input" name="new_password" type="password" autocomplete="new-password" required>
+                  <div class="form-hint">At least 8 characters, not too common.</div>
+                </div>
+                <button class="btn btn-outline" type="submit">Update password</button>
+              </form>
+            </div>
+          </div>
+        </div>`);
+    });
+  </script>
+  <script src="/static/js/auth.js?v=3"></script>
+</body>
+</html>

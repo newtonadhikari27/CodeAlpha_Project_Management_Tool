@@ -1,0 +1,58 @@
+/* ==========================================================================
+   TaskFlow – responsive adjustments (responsive.css)
+   Desktop first; degrades gracefully to tablet (<=1024) and phone (<=640).
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; gap: 2.4rem; }
+  .hero-visual { max-width: 560px; }
+  .overview-mock { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  /* collapsible sidebar -> off-canvas drawer with toggle button */
+  :root { --sidebar-width: 0px; }
+  .sidebar { transform: translateX(-100%); transition: transform .25s ease; width: 262px; box-shadow: none; }
+  .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+  .sidebar-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, .5); z-index: 55;
+    opacity: 0; visibility: hidden; transition: opacity .25s;
+  }
+  .sidebar-backdrop.show { opacity: 1; visibility: visible; }
+  .app-main { margin-left: 0; }
+  .menu-toggle-btn { display: inline-flex !important; }
+  .landing-nav-links { display: none; }
+  .landing-nav .menu-toggle { display: inline-flex; }
+}
+
+@media (max-width: 640px) {
+  .app-content { padding: 1.1rem 1rem 2.5rem; }
+  .topbar { padding: 0 .9rem; gap: .6rem; }
+  .topbar h1 { font-size: 1rem; }
+
+  .grid-stats { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: 1fr; padding-top: 2.6rem; }
+  .benefits { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .hero-actions .btn { width: 100%; }
+  .hero-board { grid-template-columns: 1fr 1fr; }
+  .hero-board .hero-col:nth-child(3) { display: none; }
+  .landing-nav-cta .btn { padding: .45rem .8rem; font-size: .85rem; }
+
+  .page-head { flex-direction: column; align-items: stretch; }
+  .page-head .btn { width: 100%; }
+  .filter-row .search-box { max-width: none; }
+  .modal { padding: 1.15rem; }
+  .tab-bar { gap: 0; }
+  .tab-btn { padding: .55rem .7rem; font-size: .85rem; }
+  .avatar-lg { width: 56px; height: 56px; font-size: 1.2rem; }
+}
+
+@media (min-width: 901px) {
+  .menu-toggle-btn { display: none !important; }
+  .sidebar-backdrop { display: none; }
+}
